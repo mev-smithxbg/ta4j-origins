@@ -37,6 +37,11 @@ public class StandardDeviationIndicator implements Indicator<Double> {
 
     private SMAIndicator sma;
 
+    /**
+     * Constructor.
+     * @param indicator the indicator
+     * @param timeFrame the time frame
+     */
     public StandardDeviationIndicator(Indicator<? extends Number> indicator, int timeFrame) {
         this.indicator = indicator;
         this.timeFrame = timeFrame;
