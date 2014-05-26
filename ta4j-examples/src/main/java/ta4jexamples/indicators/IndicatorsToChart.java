@@ -53,7 +53,7 @@ public class IndicatorsToChart {
      * @param name the name of the chart time series
      * @return the JFreeChart time series
      */
-    public static org.jfree.data.time.TimeSeries buildChartTimeSeries(TimeSeries tickSeries, Indicator<Double> indicator, String name) {
+    private static org.jfree.data.time.TimeSeries buildChartTimeSeries(TimeSeries tickSeries, Indicator<Double> indicator, String name) {
         org.jfree.data.time.TimeSeries chartTimeSeries = new org.jfree.data.time.TimeSeries(name);
         for (int i = 0; i < tickSeries.getSize(); i++) {
             Tick tick = tickSeries.getTick(i);
@@ -66,7 +66,7 @@ public class IndicatorsToChart {
      * Displays a chart in a frame.
      * @param chart the chart to be displayed
      */
-    public static void displayChart(JFreeChart chart) {
+    private static void displayChart(JFreeChart chart) {
         // Chart panel
         ChartPanel panel = new ChartPanel(chart);
         panel.setFillZoomRectangle(true);
