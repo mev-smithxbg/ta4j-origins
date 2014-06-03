@@ -73,11 +73,11 @@ public class MovingMomentumStrategy {
         MACDIndicator macd = new MACDIndicator(closePrice, 9, 26);
         EMAIndicator emaMacd = new EMAIndicator(macd, 18);
 
-        IndicatorOverIndicatorStrategy macdAboveSignaLine = new IndicatorOverIndicatorStrategy(emaMacd, macd);
+        IndicatorOverIndicatorStrategy macdAboveSignalLine = new IndicatorOverIndicatorStrategy(emaMacd, macd);
 
         return shortEmaAboveLongEma
                 .and(new CombinedBuyAndSellStrategy(support20, resist80))
-                .and(macdAboveSignaLine);
+                .and(macdAboveSignalLine);
     }
 
     public static void main(String[] args) {
@@ -86,7 +86,7 @@ public class MovingMomentumStrategy {
         TimeSeries series = CsvTradesLoader.loadBitstampSeries();
 
         // Building the trading strategy
-        Strategy strategy = MovingMomentumStrategy.buildStrategy(series);
+        Strategy strategy = buildStrategy(series);
 
         // Running the strategy
         Runner runner = new Runner(series, strategy);
