@@ -22,9 +22,9 @@
  */
 package eu.verdelhan.ta4j.indicators.helpers;
 
-import eu.verdelhan.ta4j.indicators.CachedIndicator;
 import eu.verdelhan.ta4j.TADecimal;
 import eu.verdelhan.ta4j.TimeSeries;
+import eu.verdelhan.ta4j.indicators.CachedIndicator;
 
 /**
  * True range indicator.
@@ -35,6 +35,7 @@ public class TrueRangeIndicator extends CachedIndicator<TADecimal>{
     private TimeSeries series;
 
     public TrueRangeIndicator(TimeSeries series) {
+        setTimeSeries(series);
         this.series = series;
     }
     
@@ -45,10 +46,5 @@ public class TrueRangeIndicator extends CachedIndicator<TADecimal>{
         TADecimal yst = index == 0 ? TADecimal.ZERO : series.getTick(index - 1).getClosePrice().minus(series.getTick(index).getMinPrice());
         
         return ts.abs().max(ys.abs()).max(yst.abs());
-    }
-
-    @Override
-    public String toString() {
-        return getClass().getSimpleName();
     }
 }
