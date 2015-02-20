@@ -23,11 +23,16 @@
 package eu.verdelhan.ta4j.strategies.rules;
 
 import eu.verdelhan.ta4j.Rule;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An abstract trading {@link Rule rule}.
  */
 public abstract class AbstractRule implements Rule {
+
+    /** The logger */
+    protected final Logger log = LoggerFactory.getLogger(getClass());
 
     @Override
     public Rule and(Rule rule) {
@@ -40,8 +45,21 @@ public abstract class AbstractRule implements Rule {
     }
 
     @Override
+    public Rule xor(Rule rule) {
+        return new XorRule(this, rule);
+    }
+
+    @Override
     public Rule negation() {
         return new NotRule(this);
+    }
+
+    /**
+     * Traces the isSatisfied() method calls.
+     * @param index the index
+     */
+    protected void traceSati(int index) {
+        log.trace("TODO");
     }
     
 }
