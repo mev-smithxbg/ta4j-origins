@@ -55,4 +55,11 @@ public interface Rule {
      * @return true if this rule is satisfied for the provided index, false otherwise
      */
     boolean isSatisfied(int index);
+    
+    /**
+     * @param index the index
+     * @param tradingRecord the potentially needed trading history
+     * @return true if this rule is satisfied for the provided index, false otherwise
+     */
+    boolean isSatisfied(int index, TradingRecord tradingRecord);
 }
