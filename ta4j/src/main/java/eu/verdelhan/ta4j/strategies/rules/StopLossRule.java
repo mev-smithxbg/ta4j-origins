@@ -44,6 +44,7 @@ public class StopLossRule extends AbstractRule {
      * @param lossPercentage the loss percentage
      */
     public StopLossRule(ClosePriceIndicator closePrice, Decimal lossPercentage) {
+        this.closePrice = closePrice;
         this.lossRatioThreshold = Decimal.HUNDRED.minus(lossPercentage).dividedBy(Decimal.HUNDRED);
     }
 
