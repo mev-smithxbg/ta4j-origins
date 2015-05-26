@@ -70,8 +70,7 @@ public class EMAIndicatorTest {
     }
     
     @Test
-    public void smallTimeFrame()
-    {
+    public void smallTimeFrame() {
         EMAIndicator ema = new EMAIndicator(new ClosePriceIndicator(data), 1);
         assertDecimalEquals(ema.getValue(0), "64.75");
     }
