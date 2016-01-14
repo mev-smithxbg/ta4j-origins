@@ -40,7 +40,7 @@ public class AverageTrueRangeIndicator extends CachedIndicator<Decimal> {
         this.timeFrame = timeFrame;
         this.tr = new TrueRangeIndicator(series);
     }
-
+    
     @Override
     protected Decimal calculate(int index) {
         if (index == 0) {
