@@ -25,7 +25,7 @@ package eu.verdelhan.ta4j.trading.rules;
 import eu.verdelhan.ta4j.trading.rules.UnderIndicatorRule;
 import eu.verdelhan.ta4j.Decimal;
 import eu.verdelhan.ta4j.Indicator;
-import eu.verdelhan.ta4j.mocks.MockDecimalIndicator;
+import eu.verdelhan.ta4j.indicators.simple.FixedDecimalIndicator;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import org.junit.Before;
@@ -38,7 +38,7 @@ public class UnderIndicatorRuleTest {
     
     @Before
     public void setUp() {
-        indicator = new MockDecimalIndicator(0, 5, 8, 5, 1, 10, 20, 30);
+        indicator = new FixedDecimalIndicator(0, 5, 8, 5, 1, 10, 20, 30);
         rule = new UnderIndicatorRule(indicator, Decimal.valueOf(5));
     }
     
